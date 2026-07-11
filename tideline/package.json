@@ -1,0 +1,19 @@
+{
+  "name": "tideline",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tideline — web-based idle fishing tycoon with a live player-driven market",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "node server/src/index.js",
+    "test:e2e": "node test/e2e.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
