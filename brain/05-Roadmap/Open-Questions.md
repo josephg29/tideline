@@ -26,7 +26,7 @@ Rolled up from every system note's "Open Questions" section. When a question her
 - [x] Reassignment → free/instant, wage follows from next hourly charge
 
 ## Market
-- [x] Bot logic → 2 bot accounts, mean-reverting fair value, ±3/7/12% ladder, IOC noise trades; seeds books at boot (cold start solved) — [[2026-07-10-mvp-build-choices]]
+- [x] Bot logic → 9 archetypes, private valuation ranges, regime-driven fair, holey books, desynced cadences; seeds books at boot — [[2026-07-10-mvp-build-choices]]
 - [x] Instant-sell price → 80% of reference price (last trade, else base)
 - [x] Book depth in UI → top 5 levels per side + own open orders
 - [x] Fee → flat 2% on seller proceeds per fill

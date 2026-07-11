@@ -109,18 +109,12 @@ export const ECON = {
 };
 
 export const MARKET = {
-  botTickMs: 5000,
-  ladderBuyOffsets: [0.97, 0.93, 0.88],
-  ladderSellOffsets: [1.03, 1.07, 1.12],
-  ladderMaxPerSide: 3,
-  ladderQtyMin: 3,
-  ladderQtyMax: 8,
-  noiseTradeChance: 0.35,
-  noiseQtyMax: 4,
-  fairDriftSigma: 0.006,   // per-tick random walk on bot fair value
-  meanReversion: 0.02,     // pull of fair value back toward species base
-  fairClamp: [0.6, 1.8],   // fair stays within this multiple of base
-  staleBandPct: 0.16,      // bot orders further than this from fair get cancelled
+  // Master scheduler interval. Individual bots fire on their own desynced periods
+  // (see BOT_DEFS in bots.js) — this is just how often we check who is due.
+  botTickMs: 1000,
+  // Shared fair is clamped to a wider band so regimes can trend for a while
+  // without snapping back into an obvious 0.6×–1.8× box.
+  fairClamp: [0.45, 2.4],
   orderRateLimit: { count: 12, windowMs: 10_000 }, // per-player anti-script throttle
 };
 

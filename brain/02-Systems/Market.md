@@ -16,7 +16,7 @@ status: spec'd
 This is called out in the spec as *the differentiator* — most idle fishing games are single-player number-go-up. A real player-driven economy is the hook. Design and tuning effort here should be disproportionate to its "one bullet point" size in the spec.
 
 ## Open Questions
-Mostly resolved in the MVP build (2026-07-10): two bot accounts (ladder marketmaker + noise trader) cover all species, fair value mean-reverts to base, books are seeded at boot (cold start solved); instant-sell pays 80% of reference price; UI shows top-5 depth per side; fee is flat 2% on seller proceeds; same-account self-crossing is rejected. **Still open**: multi-account wash-trading/collusion detection → [[Post-MVP]]. Details: [[2026-07-10-mvp-build-choices]].
+Mostly resolved in the MVP build (2026-07-10), liquidity bots upgraded 2026-07-10 evening: **9 scripted archetypes** (tight/deep/asymmetric makers, net-seller fleet, chef demand, momentum spec, retail scatter, mean-reverting swing, rare whale) with **private valuation ranges**, **per-species regimes** (range / trend / vol / shock), desynced cadences, and holey books — not a fixed ±3/7/12% ladder. Cold-start seed still guarantees two-sided depth; instant-sell 80% of ref; fee 2% seller; same-account self-cross rejected. **Still open**: multi-account wash-trading/collusion detection → [[Post-MVP]].
 
 ## Related
 - [[Core-Loop]]

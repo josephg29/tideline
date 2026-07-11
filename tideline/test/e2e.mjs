@@ -84,11 +84,10 @@ ok(cancelRes.data.player.gold === g0, 'cancel refunds escrow exactly');
 
 console.log('— Wash-trade guard —');
 db.prepare('UPDATE players SET gold = 10000 WHERE id = ?').run(idA);
-// Bid below the bot ask band (~fair×1.03) so it rests instead of filling.
+// Park a bid far below any realistic token ask so wash-trade still rest-tests
+// (multi-bot spreads are irregular; 0.35×fair is underwater vs every archetype).
 const eelFair = db.prepare(`SELECT fair FROM market_state WHERE species='ghost_eel'`).get().fair;
-// 0.7×fair sits safely below the bots' stale-order band (fair×0.84 minimum ask),
-// so this bid can never cross an ask and must rest.
-const restBid = Math.max(1, Math.round(eelFair * 0.7));
+const restBid = Math.max(1, Math.round(eelFair * 0.35));
 const wt1 = await call(A, '/orders', { species: 'ghost_eel', side: 'buy', price: restBid, qty: 1 });
 ok(wt1.status === 200 && wt1.data.order.status === 'open', `own bid rests open @ ${restBid}`);
 db.prepare(`INSERT INTO inventory (player_id, species, qty) VALUES (?, 'ghost_eel', 5)

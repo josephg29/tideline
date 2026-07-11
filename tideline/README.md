@@ -40,7 +40,7 @@ npm run test:e2e   # in another (takes ~1 min; waits on a real bot fill)
 | Auth & sessions | `server/src/auth.js` | email + password (scrypt), server-authoritative |
 | Fishing / rods / crew | `server/src/game.js` | cast rolls, offline catch-up (8h cap), hourly wage ticks |
 | Market engine | `server/src/market.js` | order book, price-time matching, escrow, 2% seller fee, wash-trade guard |
-| Liquidity bots | `server/src/bots.js` | mean-reverting fair value, resting ladder + noise trades |
+| Liquidity bots | `server/src/bots.js` | 9 archetypes (makers, fleet, chef, spec, retail, swing, whale), per-species regimes, private valuation ranges |
 | Live updates | `server/src/wshub.js` | WebSocket pushes: book, trades, fills, gold |
 | Client | `client/src/` | React + Vite; isometric voxel dock diorama (canvas), one-screen dashboard (cast / quick-sell / crew / movers), price-tape marquee, candlestick chart |
 
